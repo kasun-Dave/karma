@@ -4,7 +4,7 @@ import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Lock, Mic, Search, Calendar, Plus } from "lucide-react";
 import { format } from "date-fns";
-import { PageHeader } from "@/components/layout/page-header";
+import { BentoPageLayout } from "@/components/layout/bento-page-layout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -131,11 +131,18 @@ function JournalContent() {
 
 export default function JournalPage() {
   return (
-    <main className="px-4 lg:px-8 py-8 max-w-2xl mx-auto pb-8">
-      <PageHeader title="Journal" description="Your private space for reflection." />
+    <BentoPageLayout
+      title="Journal"
+      description="Your private space for reflection."
+      heroImage="glassesSmile"
+      glassStat={String(DEMO_JOURNAL.length)}
+      glassStatLabel="Private entries — yours alone"
+      exploreHref="/journal"
+      sideText="Write freely. No one else needs to see this."
+    >
       <Suspense fallback={<div className="text-muted-foreground text-sm">Loading...</div>}>
         <JournalContent />
       </Suspense>
-    </main>
+    </BentoPageLayout>
   );
 }

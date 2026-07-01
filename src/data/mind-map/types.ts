@@ -65,10 +65,12 @@ export interface MindMapTopicContent {
     completeLabel: string;
     type: ActivityType;
   };
-  story: {
+  /** @deprecated use experiencePack — kept for legacy locale builders */
+  story?: {
     label: string;
     paragraphs: string[];
   };
+  experiencePack?: ExperiencePack;
   supportHeading: string;
   supportPathway: string[];
   urgentHeading: string;
@@ -89,3 +91,44 @@ export interface TopicMeta {
 }
 
 export type MindMapLocaleContent = Record<TopicSlug, MindMapTopicContent>;
+
+export interface RealStory {
+  id: string;
+  title: string;
+  person: string;
+  summary: string;
+  body: string;
+}
+
+export interface StoryCategory {
+  id: string;
+  label: string;
+  stories: RealStory[];
+}
+
+export interface MediaLink {
+  id: string;
+  title: string;
+  url: string;
+  creator?: string;
+  duration?: string;
+}
+
+export interface MotivationQuote {
+  id: string;
+  text: string;
+  author?: string;
+}
+
+export interface ExperiencePack {
+  storiesHeading: string;
+  storiesDisclaimer: string;
+  categories: StoryCategory[];
+  mediaHeading: string;
+  youtubeLabel: string;
+  tiktokLabel: string;
+  youtube: MediaLink[];
+  tiktok: MediaLink[];
+  motivationHeading: string;
+  motivations: MotivationQuote[];
+}

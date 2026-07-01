@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PageHeader, SafetyBanner } from "@/components/layout/page-header";
+import { BentoPageLayout } from "@/components/layout/bento-page-layout";
+import { SafetyBanner } from "@/components/layout/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -30,12 +31,16 @@ function TrendLine({ data }: { data: number[] }) {
 
 export default function MindCompassPage() {
   return (
-    <main className="px-4 lg:px-8 py-8 max-w-4xl mx-auto space-y-6">
-      <PageHeader
-        title="Mind Compass"
-        description="Your inner patterns — reflections, not diagnoses."
-      />
-
+    <BentoPageLayout
+      title="Mind Compass"
+      description="Your inner patterns — reflections, not diagnoses."
+      heroImage="beachJoy"
+      glassStat="5"
+      glassStatLabel="Life areas tracked gently over time"
+      exploreHref="/mind-compass"
+      sideText={MICROCOPY.patternsTime}
+    >
+      <div className="space-y-6">
       <SafetyBanner />
 
         <div className="grid md:grid-cols-2 gap-4">
@@ -112,6 +117,7 @@ export default function MindCompassPage() {
         <p className="text-xs text-muted-foreground text-center italic">
           {MICROCOPY.patternsTime}
         </p>
-    </main>
+      </div>
+    </BentoPageLayout>
   );
 }

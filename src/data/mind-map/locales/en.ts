@@ -131,7 +131,7 @@ function topic(
     mindLensTitle: string;
     activityType: MindMapTopicContent["activity"]["type"];
     activity: Pick<MindMapTopicContent["activity"], "title" | "instructions">;
-    story: Pick<MindMapTopicContent["story"], "paragraphs">;
+    story: { paragraphs: string[] };
   }
 ): MindMapTopicContent {
   const { mindLensTitle, activityType, activity, story, ...rest } = partial;

@@ -42,6 +42,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!ready) return;
     document.documentElement.lang = locale;
+    document.documentElement.dataset.locale = locale;
     localStorage.setItem(LOCALE_STORAGE_KEY, locale);
   }, [locale, ready]);
 

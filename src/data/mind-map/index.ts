@@ -3,6 +3,7 @@ import type { MindMapLocaleContent, MindMapTopicContent, TopicSlug } from "./typ
 import { getTopicMeta, TOPIC_META } from "./meta";
 import enTopics from "./locales/en";
 import siTopics from "./locales/si";
+import { getExperiencePack } from "./experience-packs";
 
 const contentByLocale: Partial<Record<Locale, MindMapLocaleContent>> = {
   en: enTopics,
@@ -17,7 +18,11 @@ export function getTopicContent(locale: Locale, slug: string): MindMapTopicConte
   const mapLocale = getMindMapLocale(locale);
   const topics = contentByLocale[mapLocale];
   if (!topics || !(slug in topics)) return null;
-  return topics[slug as TopicSlug];
+  const base = topics[slug as TopicSlug];
+  return {
+    ...base,
+    experiencePack: getExperiencePack(slug as TopicSlug, locale),
+  };
 }
 
 export function getAllTopicsForLocale(locale: Locale) {
@@ -27,6 +32,16 @@ export function getAllTopicsForLocale(locale: Locale) {
     ...meta,
     ...topics[meta.slug],
   }));
+}
+
+export function getTopicEnglishTitle(slug: string): string {
+  if (!(slug in enTopics)) return slug;
+  return enTopics[slug as TopicSlug].title;
+}
+
+export function formatTopicTitle(title: string, slug: string, locale: Locale): string {
+  if (locale === "en") return title;
+  return `${title} (${getTopicEnglishTitle(slug)})`;
 }
 
 export function isValidTopicSlug(slug: string): slug is TopicSlug {

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MapPin, Globe, Star, BadgeCheck, Filter } from "lucide-react";
-import { PageHeader } from "@/components/layout/page-header";
+import { BentoPageLayout } from "@/components/layout/bento-page-layout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,10 +11,12 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { SRI_LANKA_CITIES } from "@/lib/constants";
 import { DEMO_PROFESSIONALS } from "@/data/mock";
+import { useLocale } from "@/components/providers/locale-provider";
 
 const TYPES = ["All", "Therapist", "Counselor", "Psychologist", "Meditation Teacher", "Life Coach"];
 
 export default function ConsultPage() {
+  const { t } = useLocale();
   const [city, setCity] = useState<string | null>(null);
   const [type, setType] = useState("All");
   const [search, setSearch] = useState("");
@@ -28,12 +30,15 @@ export default function ConsultPage() {
   });
 
   return (
-    <main className="px-4 lg:px-8 py-8 max-w-4xl mx-auto space-y-6">
-      <PageHeader
-        title="Consult"
-        description="Find verified professionals when you choose to reach out. The choice is always yours."
-      />
-
+    <BentoPageLayout
+      title={t.nav.consult}
+      description="Find verified professionals when you choose to reach out. The choice is always yours."
+      heroImage="cafeSriLanka"
+      glassStat={String(DEMO_PROFESSIONALS.length)}
+      glassStatLabel="Verified professionals across Sri Lanka"
+      exploreHref="/consult"
+      sideText="Online and in-person options — your pace, your choice."
+    >
         <div className="flex gap-2">
           <Input placeholder="Search by name or specialty..." value={search} onChange={(e) => setSearch(e.target.value)} />
           <Button variant="outline" size="icon" onClick={() => setShowFilters(!showFilters)}>
@@ -122,6 +127,6 @@ export default function ConsultPage() {
             </Link>
           ))}
         </div>
-    </main>
+    </BentoPageLayout>
   );
 }

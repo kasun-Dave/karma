@@ -17,6 +17,7 @@ export interface Messages {
     consult: string;
     profile: string;
     support: string;
+    more: string;
     emergencySupport: string;
     checkIn: string;
     beginCheckIn: string;
@@ -103,6 +104,21 @@ export interface Messages {
     si: string;
     hi: string;
   };
+  home: {
+    heroTag: string;
+    heroTitleLead: string;
+    heroTitleOutline: string;
+    heroTitleEnd: string;
+    exploreCatalog: string;
+    statValue: string;
+    statLabel: string;
+    weeklyLabel: string;
+    weeklyTitle: string;
+    featuredTitle: string;
+    featuredSubtitle: string;
+    seeAllTopics: string;
+    topicsSectionLabel: string;
+  };
   mindMap: {
     pageTitle: string;
     pageSubtitle: string;
@@ -115,6 +131,9 @@ export interface Messages {
     homeCardTitle: string;
     homeCardDesc: string;
     homeCardButton: string;
+    homeTopicsTitle: string;
+    homeTopicsSubtitle: string;
+    viewAsMap: string;
     notFound: string;
     progressOf: string;
   };

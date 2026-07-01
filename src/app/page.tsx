@@ -110,10 +110,10 @@ export default function LandingPage() {
             <p className="text-hero-fg/65 text-sm leading-relaxed mb-6">{t.landing.heroSubtitle}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <ButtonLink href="/signup" size="lg" className="w-full sm:w-auto bg-primary hover:bg-primary/90">
-                  {t.nav.beginCheckIn}
+                  {t.nav.getStarted}
               </ButtonLink>
-              <ButtonLink href="/meditate" variant="hero" size="lg" className="w-full sm:w-auto">
-                  {t.landing.exploreMeditation}
+              <ButtonLink href="/home" variant="hero" size="lg" className="w-full sm:w-auto">
+                  {t.mindMap.homeTopicsTitle}
               </ButtonLink>
             </div>
           </motion.div>
@@ -121,7 +121,7 @@ export default function LandingPage() {
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="mt-8"
+            className="mt-8 animate-chevron-bounce"
           >
             <ChevronDown className="h-5 w-5 text-hero-fg/40" />
           </motion.div>

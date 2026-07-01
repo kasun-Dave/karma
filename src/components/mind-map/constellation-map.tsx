@@ -94,8 +94,8 @@ export function ConstellationMap({
             aria-label={`${topic.title}: ${topic.shortDescription}`}
           >
             <motion.div
-              animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
-              transition={{ duration: 4 + i * 0.3, repeat: Infinity, ease: "easeInOut" }}
+              className={cn(!reduceMotion && "animate-float")}
+              style={reduceMotion ? undefined : { animationDelay: `${i * 0.4}s`, animationDuration: `${4.5 + i * 0.3}s` }}
             >
               <TopicIcon icon={topic.icon} className="h-5 w-5 text-primary mb-2" />
               <p className="text-sm font-medium leading-snug line-clamp-2">{topic.title}</p>

@@ -3,12 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Heart, Clock } from "lucide-react";
-import { PageHeader } from "@/components/layout/page-header";
+import { BentoPageLayout } from "@/components/layout/bento-page-layout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { MEDITATION_CATEGORIES } from "@/lib/constants";
 import { DEMO_MEDITATIONS } from "@/data/mock";
+import { useLocale } from "@/components/providers/locale-provider";
 
 const artworkClasses: Record<string, string> = {
   "gradient-sage": "from-sage/30 to-sage/10",
@@ -19,17 +20,21 @@ const artworkClasses: Record<string, string> = {
 
 export default function MeditatePage() {
   const [category, setCategory] = useState<string | null>(null);
+  const { t } = useLocale();
   const filtered = category
     ? DEMO_MEDITATIONS.filter((m) => m.category === category)
     : DEMO_MEDITATIONS;
 
   return (
-    <main className="px-4 lg:px-8 py-8 max-w-4xl mx-auto space-y-6">
-      <PageHeader
-        title="Meditate"
-        description="Let's make the next few minutes lighter."
-      />
-
+    <BentoPageLayout
+      title={t.nav.meditate}
+      description={t.microcopy.lighterMinutes}
+      heroImage="forestSmile"
+      glassStat={String(DEMO_MEDITATIONS.length)}
+      glassStatLabel="Guided sessions to choose from"
+      exploreHref="/meditate"
+      sideText={t.microcopy.noPressure}
+    >
         <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-2">
           <button
             type="button"
@@ -79,6 +84,6 @@ export default function MeditatePage() {
             </Link>
           ))}
         </div>
-    </main>
+    </BentoPageLayout>
   );
 }

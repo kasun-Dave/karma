@@ -1,11 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PageHeader, SafetyBanner } from "@/components/layout/page-header";
+import { BentoPageLayout } from "@/components/layout/bento-page-layout";
+import { SafetyBanner } from "@/components/layout/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { DEMO_INSIGHTS } from "@/data/mock";
 import { MICROCOPY } from "@/lib/constants";
+import { useLocale } from "@/components/providers/locale-provider";
 
 function BarChart({ data, label }: { data: { label: string; value: number }[]; label: string }) {
   return (
@@ -24,10 +26,20 @@ function BarChart({ data, label }: { data: { label: string; value: number }[]; l
 }
 
 export default function InsightsPage() {
+  const { t } = useLocale();
+
   return (
-    <main className="px-4 lg:px-8 py-8 max-w-3xl mx-auto space-y-6">
-      <PageHeader title="Insights" description="Patterns to notice — not conclusions." />
-      <SafetyBanner />
+    <BentoPageLayout
+      title={t.nav.insights}
+      description={t.microcopy.patternsTime}
+      heroImage="coupleLaugh"
+      glassStat="4"
+      glassStatLabel="Pattern areas — mood, sleep, journal, meditation"
+      exploreHref="/insights"
+      sideText={t.microcopy.insightsDisclaimer}
+    >
+      <div className="space-y-6">
+        <SafetyBanner />
 
         <Card>
           <CardHeader>
@@ -80,8 +92,8 @@ export default function InsightsPage() {
               <CardHeader><CardTitle className="text-base">Repeating journal themes</CardTitle></CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-2">
-                  {DEMO_INSIGHTS.journalThemes.map((t) => (
-                    <Badge key={t} variant="secondary">{t}</Badge>
+                  {DEMO_INSIGHTS.journalThemes.map((theme) => (
+                    <Badge key={theme} variant="secondary">{theme}</Badge>
                   ))}
                 </div>
               </CardContent>
@@ -103,7 +115,8 @@ export default function InsightsPage() {
           </CardContent>
         </Card>
 
-        <p className="text-xs text-muted-foreground text-center italic">{MICROCOPY.insightsDisclaimer}      </p>
-    </main>
+        <p className="text-xs text-muted-foreground text-center italic">{MICROCOPY.insightsDisclaimer}</p>
+      </div>
+    </BentoPageLayout>
   );
 }

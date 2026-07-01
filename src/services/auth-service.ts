@@ -56,3 +56,19 @@ export function getDemoAuthUser(): AuthUser | null {
     return null;
   }
 }
+
+export const DEMO_LOGIN = {
+  email: "demo@way.app",
+  password: "demo",
+} as const;
+
+export function signInAsDemo(next = "/home"): void {
+  const demoUser: AuthUser = {
+    id: "demo-user",
+    email: DEMO_LOGIN.email,
+    provider: "demo",
+    name: "Demo User",
+  };
+  localStorage.setItem("way-auth-user", JSON.stringify(demoUser));
+  window.location.href = next;
+}

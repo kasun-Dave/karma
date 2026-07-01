@@ -14,7 +14,7 @@ import {
   FileText,
   AlertTriangle,
 } from "lucide-react";
-import { PageHeader } from "@/components/layout/page-header";
+import { BentoPageLayout } from "@/components/layout/bento-page-layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -38,8 +38,16 @@ export default function ProfilePage() {
   }, []);
 
   return (
-    <main className="px-4 lg:px-8 py-8 max-w-2xl mx-auto space-y-6">
-      <PageHeader title={t.nav.profile} description={t.pages.profileSettings} />
+    <BentoPageLayout
+      title={t.nav.profile}
+      description={t.pages.profileSettings}
+      heroImage="floralPortrait"
+      glassStat="3"
+      glassStatLabel="Languages · privacy · Apple Health"
+      exploreHref="/profile"
+      sideText={t.microcopy.privateSpace}
+    >
+      <div className="space-y-6 max-w-2xl mx-auto">
         <Card>
           <CardHeader><CardTitle className="text-base">{t.pages.profileSettings}</CardTitle></CardHeader>
           <CardContent className="space-y-4">
@@ -137,6 +145,7 @@ export default function ProfilePage() {
             WAY is not a medical or therapeutic service. AI reflections are not diagnosis or therapy.
           </p>
         </div>
-    </main>
+      </div>
+    </BentoPageLayout>
   );
 }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Globe, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { LOCALES, type Locale } from "@/lib/i18n";
+import { LOCALES } from "@/lib/i18n";
 import { useLocale } from "@/components/providers/locale-provider";
 import { Button } from "@/components/ui/button";
 
@@ -28,8 +28,6 @@ export function LanguageSwitcher({ variant = "default" }: LanguageSwitcherProps)
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
-  const label = (code: Locale) => t.language[code];
-
   return (
     <div ref={ref} className="relative">
       <Button
@@ -44,7 +42,7 @@ export function LanguageSwitcher({ variant = "default" }: LanguageSwitcherProps)
         )}
       >
         <Globe className="h-4 w-4 shrink-0" />
-        <span className="text-xs font-medium hidden sm:inline">{current.short}</span>
+        <span className="text-xs font-medium hidden sm:inline">{current.native}</span>
       </Button>
 
       {open && (
@@ -69,7 +67,7 @@ export function LanguageSwitcher({ variant = "default" }: LanguageSwitcherProps)
                 locale === lang.code && "text-primary font-medium"
               )}
             >
-              <span>{label(lang.code)}</span>
+              <span>{lang.native}</span>
               {locale === lang.code && <Check className="h-4 w-4 shrink-0" />}
             </button>
           ))}

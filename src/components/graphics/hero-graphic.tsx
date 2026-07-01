@@ -1,11 +1,16 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+
+const STARS: [number, number, number][] = [
+  [80, 60, 0], [320, 80, 0.4], [150, 40, 0.8], [280, 120, 1.2], [60, 140, 1.6],
+  [340, 160, 2], [200, 30, 0.2], [120, 100, 0.6], [300, 50, 1], [40, 200, 1.4],
+  [360, 200, 1.8], [180, 90, 0.3], [250, 70, 0.7], [100, 180, 1.1], [330, 130, 1.5],
+];
 
 export function HeroGraphic({ className }: { className?: string }) {
   return (
-    <div className={cn("relative w-full max-w-sm mx-auto", className)}>
+    <div className={cn("relative w-full max-w-sm mx-auto animate-float", className)}>
       <svg
         viewBox="40 20 320 360"
         fill="none"
@@ -33,26 +38,19 @@ export function HeroGraphic({ className }: { className?: string }) {
           </filter>
         </defs>
 
-        {/* Stars / particles */}
-        {[
-          [80, 60], [320, 80], [150, 40], [280, 120], [60, 140],
-          [340, 160], [200, 30], [120, 100], [300, 50], [40, 200],
-          [360, 200], [180, 90], [250, 70], [100, 180], [330, 130],
-        ].map(([x, y], i) => (
-          <motion.circle
+        {STARS.map(([x, y, delay], i) => (
+          <circle
             key={i}
             cx={x}
             cy={y}
-            r={i % 3 === 0 ? 1.5 : 1}
+            r={i % 3 === 0 ? 1.8 : 1.2}
             fill="#c8d8e8"
-            opacity={0.3 + (i % 5) * 0.1}
-            animate={{ opacity: [0.2, 0.8, 0.2] }}
-            transition={{ duration: 3 + i * 0.4, repeat: Infinity, delay: i * 0.2 }}
+            className="animate-hero-twinkle"
+            style={{ animationDelay: `${delay}s`, animationDuration: `${2.5 + (i % 4) * 0.5}s` }}
           />
         ))}
 
-        {/* Lotus petals - back layer */}
-        <g opacity="0.6">
+        <g className="animate-hero-lotus-breathe" style={{ animationDelay: "0s" }}>
           {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => (
             <ellipse
               key={`back-${i}`}
@@ -62,13 +60,12 @@ export function HeroGraphic({ className }: { className?: string }) {
               ry="70"
               fill="url(#lotusGrad)"
               transform={`rotate(${angle} 200 220)`}
-              opacity="0.4"
+              opacity="0.45"
             />
           ))}
         </g>
 
-        {/* Lotus petals - mid layer */}
-        <g opacity="0.7">
+        <g className="animate-hero-lotus-breathe" style={{ animationDelay: "1s" }}>
           {[22, 67, 112, 157, 202, 247, 292, 337].map((angle, i) => (
             <ellipse
               key={`mid-${i}`}
@@ -78,13 +75,12 @@ export function HeroGraphic({ className }: { className?: string }) {
               ry="55"
               fill="url(#lotusGrad)"
               transform={`rotate(${angle} 200 215)`}
-              opacity="0.55"
+              opacity="0.6"
             />
           ))}
         </g>
 
-        {/* Lotus center petals */}
-        <g opacity="0.8">
+        <g className="animate-hero-lotus-breathe" style={{ animationDelay: "2s" }}>
           {[0, 60, 120, 180, 240, 300].map((angle, i) => (
             <ellipse
               key={`front-${i}`}
@@ -94,36 +90,30 @@ export function HeroGraphic({ className }: { className?: string }) {
               ry="38"
               fill="#8aa8c8"
               transform={`rotate(${angle} 200 210)`}
-              opacity="0.5"
+              opacity="0.55"
             />
           ))}
         </g>
 
-        {/* Head glow */}
-        <motion.ellipse
+        <ellipse
           cx="200"
           cy="155"
           rx="35"
           ry="45"
           fill="url(#headGlow)"
-          animate={{ opacity: [0.7, 1, 0.7], ry: [45, 50, 45] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          className="animate-hero-head-glow"
         />
 
-        {/* Shadowy figure - body */}
         <ellipse cx="200" cy="280" rx="45" ry="55" fill="url(#figureGrad)" opacity="0.9" />
 
-        {/* Torso */}
         <path
           d="M175 230 Q200 220 225 230 L230 290 Q200 300 170 290 Z"
           fill="#2a3540"
           opacity="0.85"
         />
 
-        {/* Head silhouette */}
         <ellipse cx="200" cy="175" rx="22" ry="26" fill="#1a2028" opacity="0.95" />
 
-        {/* Arms in meditation pose */}
         <path
           d="M175 240 Q155 260 160 280 Q165 285 175 275"
           stroke="#2a3540"
@@ -141,7 +131,6 @@ export function HeroGraphic({ className }: { className?: string }) {
           opacity="0.8"
         />
 
-        {/* Legs crossed */}
         <path
           d="M170 320 Q200 340 230 320 L235 350 Q200 360 165 350 Z"
           fill="#1a2028"
@@ -149,11 +138,9 @@ export function HeroGraphic({ className }: { className?: string }) {
         />
         <ellipse cx="200" cy="345" rx="50" ry="15" fill="#151a20" opacity="0.7" />
 
-        {/* Subtle shoulder highlights */}
         <ellipse cx="185" cy="235" rx="8" ry="4" fill="#4a5a6a" opacity="0.3" />
         <ellipse cx="215" cy="235" rx="8" ry="4" fill="#4a5a6a" opacity="0.3" />
 
-        {/* Ground mist */}
         <ellipse cx="200" cy="400" rx="120" ry="20" fill="#2a3540" opacity="0.15" filter="url(#blur)" />
       </svg>
     </div>

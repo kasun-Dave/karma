@@ -2,6 +2,8 @@
 
 import { AlertTriangle } from "lucide-react";
 import { BackButton } from "@/components/layout/back-button";
+import { BentoPill } from "@/components/ui/bento";
+import { cn } from "@/lib/utils";
 
 export function PageHeader({
   title,
@@ -9,21 +11,26 @@ export function PageHeader({
   showBack,
   backHref,
   backLabel = "Back",
+  tag,
+  className,
 }: {
   title: string;
   description?: string;
   showBack?: boolean;
   backHref?: string;
   backLabel?: string;
+  tag?: string;
+  className?: string;
 }) {
   return (
-    <header className="mb-6">
+    <header className={cn("mb-6 md:mb-8", className)}>
       {(showBack || backHref) && (
         <BackButton href={backHref} label={backLabel} />
       )}
-      <h1 className="font-display text-2xl md:text-3xl">{title}</h1>
+      {tag && <BentoPill className="mb-4">{tag}</BentoPill>}
+      <h1 className="font-display text-2xl md:text-3xl lg:text-4xl font-light leading-tight">{title}</h1>
       {description && (
-        <p className="text-muted-foreground text-sm mt-1">{description}</p>
+        <p className="text-muted-foreground text-sm md:text-base mt-3 max-w-2xl leading-relaxed">{description}</p>
       )}
     </header>
   );
@@ -31,7 +38,7 @@ export function PageHeader({
 
 export function SafetyBanner() {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-sand/30 bg-sand/10 p-4 text-sm">
+    <div className="bento-surface flex items-start gap-3 p-4 md:p-5 text-sm border-sand/30 bg-sand/8">
       <AlertTriangle className="h-4 w-4 text-sand-dark shrink-0 mt-0.5" />
       <p className="text-muted-foreground">
         WAY offers reflections based on what you choose to share. It cannot diagnose or replace professional care.{" "}

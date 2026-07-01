@@ -140,6 +140,45 @@ English and Sinhala architecture from day one. Language preference stored in pro
 - Stripe payments for consultation bookings
 - Supabase Storage for voice notes and meditation audio
 
+## Deploy to Vercel (free)
+
+WAY deploys on [Vercel](https://vercel.com) with no Supabase required (demo mode works out of the box).
+
+### One-time setup
+
+1. Push this repo to GitHub (`kasun-Dave/karma`).
+2. Sign in at [vercel.com/new](https://vercel.com/new) with GitHub.
+3. Import the **karma** repository — Vercel auto-detects Next.js.
+4. **Environment variables** (optional for demo; add later for Supabase):
+
+   | Variable | Required | Notes |
+   |----------|----------|--------|
+   | `NEXT_PUBLIC_SUPABASE_URL` | No | Supabase project URL |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | No | Supabase anon key |
+   | `NEXT_PUBLIC_APP_URL` | No | Your Vercel URL, e.g. `https://karma.vercel.app` |
+
+5. Click **Deploy**. First build takes ~1–2 minutes.
+
+### Deploy from CLI
+
+```bash
+npm install
+cp .env.example .env.local   # optional
+npm run build                # verify locally
+npx vercel login
+npx vercel link              # link to your Vercel project
+npx vercel --prod            # production deploy
+```
+
+### After deploy
+
+- Live URL: `https://<project-name>.vercel.app`
+- Demo login: `/login?demo=1` or **Continue as demo guest**
+- Every push to `main` auto-redeploys if GitHub integration is connected
+- Custom domain: Vercel project → **Settings → Domains**
+
+See `.env.example` for all optional environment variables.
+
 ## License
 
 Private — all rights reserved.
