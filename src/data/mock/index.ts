@@ -1,0 +1,357 @@
+import type {
+  DailyCheckin,
+  JournalEntry,
+  Meditation,
+  MindCompassSnapshot,
+  Professional,
+  Profile,
+} from "@/types";
+
+export const DEMO_PROFILE: Profile = {
+  id: "demo-user-1",
+  preferredName: "Sam",
+  language: "en",
+  supportStyle: "mixed",
+  onboardingComplete: true,
+  role: "user",
+};
+
+export const DEMO_CHECKINS: DailyCheckin[] = [
+  {
+    id: "c1",
+    userId: "demo-user-1",
+    emotions: ["tired", "heavy"],
+    energy: 4,
+    stress: 7,
+    sleepQuality: 3,
+    connection: 5,
+    reflection: "Long day at work. Felt disconnected.",
+    need: "rest",
+    createdAt: new Date(Date.now() - 86400000).toISOString(),
+  },
+  {
+    id: "c2",
+    userId: "demo-user-1",
+    emotions: ["calm", "hopeful"],
+    energy: 6,
+    stress: 4,
+    sleepQuality: 7,
+    connection: 6,
+    need: "clarity",
+    createdAt: new Date().toISOString(),
+  },
+];
+
+export const DEMO_MEDITATIONS: Meditation[] = [
+  {
+    id: "m1",
+    title: "Two-Minute Reset",
+    titleSi: "මිනිත්තු දෙකක නැවත සැකසීම",
+    duration: 2,
+    category: "2-minute reset",
+    purpose: "A brief pause to soften tension and return to the present.",
+    narrator: "Priya S.",
+    artwork: "gradient-sage",
+    transcript:
+      "Find a comfortable position. Notice your breath without changing it. Allow your shoulders to soften...",
+    language: "en",
+  },
+  {
+    id: "m2",
+    title: "Sleep Wind-Down",
+    duration: 15,
+    category: "Sleep wind-down",
+    purpose: "Gently release the day and prepare for rest.",
+    narrator: "Anjali M.",
+    artwork: "gradient-lavender",
+    transcript:
+      "As the day closes, let your body know it is safe to rest. With each breath, release what you do not need to carry into sleep...",
+    language: "en",
+  },
+  {
+    id: "m3",
+    title: "When Everything Feels Heavy",
+    duration: 10,
+    category: "Grief and emotional heaviness",
+    purpose: "Space to acknowledge weight without needing to fix it.",
+    narrator: "Dr. Nimal F.",
+    artwork: "gradient-blue",
+    transcript:
+      "You do not need to solve everything today. Simply notice what feels heavy, and offer yourself a moment of kindness...",
+    language: "en",
+  },
+  {
+    id: "m4",
+    title: "Focus and Clarity",
+    duration: 8,
+    category: "Focus and clarity",
+    purpose: "Settle scattered attention with gentle anchoring.",
+    narrator: "Kavi R.",
+    artwork: "gradient-sand",
+    transcript:
+      "Bring your attention to a single point. When the mind wanders, gently return without judgment...",
+    language: "en",
+  },
+  {
+    id: "m5",
+    title: "Body Scan Relaxation",
+    duration: 12,
+    category: "Body relaxation",
+    purpose: "Release physical tension through mindful awareness.",
+    narrator: "Priya S.",
+    artwork: "gradient-sage",
+    transcript:
+      "Starting at the top of your head, slowly scan down through your body, noticing and softening each area...",
+    language: "en",
+  },
+  {
+    id: "m6",
+    title: "Overwhelm Softening",
+    duration: 7,
+    category: "Anxiety and overwhelm",
+    purpose: "Create space when thoughts feel crowded.",
+    narrator: "Anjali M.",
+    artwork: "gradient-lavender",
+    transcript:
+      "When everything feels too much, your breath can be an anchor. One breath at a time...",
+    language: "en",
+  },
+  {
+    id: "m7",
+    title: "Self-Compassion Pause",
+    duration: 5,
+    category: "Self-compassion",
+    purpose: "Offer yourself the kindness you might give a friend.",
+    narrator: "Dr. Nimal F.",
+    artwork: "gradient-sand",
+    transcript:
+      "Place a hand on your heart. Acknowledge that this moment is difficult, and that is okay...",
+    language: "en",
+  },
+  {
+    id: "m8",
+    title: "සන්සුන් වීමට (Finding Calm)",
+    duration: 10,
+    category: "Sinhala meditation collection",
+    purpose: "A guided meditation in Sinhala for inner stillness.",
+    narrator: "Sunethra P.",
+    artwork: "gradient-blue",
+    transcript:
+      "ඔබේ හුස්ම සැලකිල්ලෙන් නරඹන්න. ඔබට අවශ්‍ය තැනට සන්සුන් වීමට ඉඩ දෙන්න...",
+    language: "si",
+  },
+];
+
+export const DEMO_JOURNAL: JournalEntry[] = [
+  {
+    id: "j1",
+    title: "What felt heavy",
+    content:
+      "Work deadlines and feeling like I am not doing enough. I noticed my chest tightening when I thought about tomorrow.",
+    mood: "heavy",
+    tags: ["work", "stress"],
+    isPrivate: true,
+    createdAt: new Date(Date.now() - 172800000).toISOString(),
+  },
+  {
+    id: "j2",
+    title: "Small relief",
+    content:
+      "A walk in the evening helped. The air was cooler and I felt slightly lighter afterward.",
+    mood: "calm",
+    tags: ["nature", "movement"],
+    isPrivate: true,
+    createdAt: new Date(Date.now() - 86400000).toISOString(),
+  },
+  {
+    id: "j3",
+    title: "Returning thought",
+    content:
+      "I keep wondering if I should have said something differently. It keeps coming back.",
+    mood: "restless",
+    tags: ["relationships"],
+    isPrivate: true,
+    createdAt: new Date().toISOString(),
+  },
+];
+
+export const DEMO_PROFESSIONALS: Professional[] = [
+  {
+    id: "p1",
+    name: "Dr. Anoma Perera",
+    type: "Psychologist",
+    credentials: ["PhD Clinical Psychology", "Sri Lanka Medical Council"],
+    bio: "Specializes in stress, anxiety, and life transitions. Warm, evidence-informed approach with 12 years of experience.",
+    languages: ["en", "si"],
+    city: "Colombo",
+    online: true,
+    inPerson: true,
+    specialties: ["Stress", "Anxiety", "Life transitions"],
+    priceRange: "LKR 5,000 – 8,000",
+    verified: true,
+    rating: 4.9,
+    sessionDuration: 50,
+    price: 6500,
+  },
+  {
+    id: "p2",
+    name: "Rajith Fernando",
+    type: "Counselor",
+    credentials: ["MSc Counseling", "Verified WAY Provider"],
+    bio: "Person-centered counseling for grief, relationship challenges, and emotional overwhelm.",
+    languages: ["en", "si"],
+    city: "Kandy",
+    online: true,
+    inPerson: true,
+    specialties: ["Grief", "Relationships", "Emotional support"],
+    priceRange: "LKR 3,500 – 5,000",
+    verified: true,
+    rating: 4.8,
+    sessionDuration: 45,
+    price: 4500,
+  },
+  {
+    id: "p3",
+    name: "Sunethra Bandara",
+    type: "Meditation Teacher",
+    credentials: ["Certified Mindfulness Instructor", "10+ years teaching"],
+    bio: "Guided meditation and mindfulness for daily stress, sleep, and self-awareness. Sessions in English and Sinhala.",
+    languages: ["en", "si"],
+    city: "Online nationwide",
+    online: true,
+    inPerson: false,
+    specialties: ["Meditation", "Mindfulness", "Sleep"],
+    priceRange: "LKR 2,000 – 3,500",
+    verified: true,
+    rating: 4.9,
+    sessionDuration: 60,
+    price: 3000,
+  },
+  {
+    id: "p4",
+    name: "Dr. Kamal Silva",
+    type: "Therapist",
+    credentials: ["Licensed Clinical Social Worker"],
+    bio: "Trauma-informed therapy for adults navigating difficult life periods. Online sessions available.",
+    languages: ["en"],
+    city: "Galle",
+    online: true,
+    inPerson: true,
+    specialties: ["Trauma", "Depression support", "Anxiety"],
+    priceRange: "LKR 4,000 – 7,000",
+    verified: true,
+    rating: 4.7,
+    sessionDuration: 50,
+    price: 5500,
+  },
+  {
+    id: "p5",
+    name: "Nisha Wickramasinghe",
+    type: "Life Coach",
+    credentials: ["ICF Certified Coach"],
+    bio: "Coaching for clarity, habits, and meaningful direction. Practical and compassionate.",
+    languages: ["en", "si"],
+    city: "Negombo",
+    online: true,
+    inPerson: false,
+    specialties: ["Habits", "Focus", "Life direction"],
+    priceRange: "LKR 3,000 – 5,000",
+    verified: false,
+    rating: 4.5,
+    sessionDuration: 45,
+    price: 4000,
+  },
+];
+
+export const DEMO_MIND_COMPASS: MindCompassSnapshot[] = [
+  {
+    category: "emotional_load",
+    trend: [6, 7, 6, 8, 7, 6, 5],
+    confidence: "building",
+    reflection:
+      "You seem to have been carrying a lot lately. Your check-ins often mention feeling heavy after workdays.",
+    evidence: ["Mentioned 'heavy' 4 times this week", "Stress slider above 6 on 5 days"],
+    microExperiment: "Try a two-minute reset before opening work messages tomorrow.",
+  },
+  {
+    category: "rest_energy",
+    trend: [4, 3, 4, 5, 4, 6, 5],
+    confidence: "emerging",
+    reflection:
+      "Your energy has been lower on days with poor sleep. This is only a pattern to notice, not a conclusion.",
+    evidence: ["Sleep quality below 5 on 3 nights", "Energy correlates with sleep in recent data"],
+    microExperiment: "Wind down screens 20 minutes earlier tonight.",
+  },
+  {
+    category: "focus",
+    trend: [5, 5, 4, 5, 6, 5, 6],
+    confidence: "emerging",
+    reflection: "Focus appears steadier on days with morning meditation.",
+    evidence: ["Meditation completed 3 mornings this week"],
+    microExperiment: "A brief focus meditation before your most demanding task.",
+  },
+  {
+    category: "relationships",
+    trend: [5, 6, 5, 4, 5, 6, 7],
+    confidence: "building",
+    reflection: "Connection scores improved after journaling about relationships.",
+    evidence: ["Journal tagged 'relationships' twice", "Connection slider rose mid-week"],
+    microExperiment: "Write one sentence about what you needed but did not ask for.",
+  },
+  {
+    category: "habits",
+    trend: [4, 4, 5, 5, 5, 6, 6],
+    confidence: "emerging",
+    reflection: "Small evening walks appear linked to slightly better mood.",
+    evidence: ["Journal mentions 'walk' on calmer days"],
+    microExperiment: "A 10-minute walk after dinner, without your phone.",
+  },
+  {
+    category: "meaning",
+    trend: [5, 5, 5, 6, 5, 5, 6],
+    confidence: "emerging",
+    reflection: "This insight becomes clearer with more check-ins.",
+    evidence: ["Limited data so far"],
+    microExperiment: "Note one small moment that felt meaningful today.",
+  },
+  {
+    category: "physical",
+    trend: [6, 5, 6, 7, 6, 5, 5],
+    confidence: "building",
+    reflection: "You have noted chest tightness during stressful periods.",
+    evidence: ["Body sensation 'chest tightness' logged twice"],
+    microExperiment: "Try a body scan meditation when tension appears.",
+  },
+  {
+    category: "self_awareness",
+    trend: [5, 6, 6, 7, 7, 7, 8],
+    confidence: "clearer",
+    reflection: "Your awareness of patterns is growing through consistent check-ins.",
+    evidence: ["7-day check-in streak", "3 journal entries this week"],
+    microExperiment: "Continue noticing without needing to fix anything today.",
+  },
+];
+
+export const DEMO_INSIGHTS = {
+  rhythm:
+    "Your recent rhythm shows quieter mornings and heavier evenings. This may be worth exploring at your own pace.",
+  emotionalTrend:
+    "Calm and hopeful emotions appear more often after meditation sessions.",
+  energySleep:
+    "You have often mentioned low energy on days with poor sleep. This is only a pattern to notice, not a conclusion.",
+  meditation:
+    "You completed 4 meditations this week — a gentle consistency without pressure.",
+  journalThemes: ["work stress", "relationships", "small moments of relief"],
+  connection:
+    "Connection scores tend to rise on days you journal or reach out to someone.",
+  helpfulActivities: ["Evening walks", "Two-minute reset", "Guided journaling"],
+};
+
+export const DEMO_ADMIN_STATS = {
+  totalUsers: 1247,
+  dailyCheckins: 342,
+  meditationCompletions: 891,
+  consultationBookings: 56,
+  pendingVerifications: 3,
+  safetyFlags: 2,
+};
